@@ -40,8 +40,9 @@ public class TwoSum {
         Map<Integer, Integer> numberIndexMap = new HashMap<>();
         for (int i = 0; i < nums.length; i++) {
             int complement = target - nums[i];
-            if (numberIndexMap.containsKey(complement)) {
-                return new int[] {numberIndexMap.get(complement), i};
+            Integer index = numberIndexMap.get(complement);
+            if (index != null) {
+                return new int[]{index, i};
             }
             numberIndexMap.put(nums[i], i);
         }
