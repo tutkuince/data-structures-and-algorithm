@@ -3,12 +3,13 @@ package io.tince.interview_prep.hashmap;
 
 public class MyHashMap {
     static void main() {
-        MyHashMap myHashMap = new MyHashMap();
-        myHashMap.put(null, "x");
-
+        MyHashMap m = new MyHashMap();
+        for (int i = 0; i < 20; i++) m.put("k" + i, "v" + i);
+        for (int i = 0; i < 20; i++) System.out.println(m.get("k" + i));
     }
 
     private Node[] nodes;
+    private int size;
 
     public MyHashMap() {
         nodes = new Node[16];
@@ -28,10 +29,29 @@ public class MyHashMap {
         return null;
     }
 
+    private void resize() {
+        Node[] oldNodes = nodes;
+        nodes = new Node[oldNodes.length * 2];
+        for (int i = 0; i < oldNodes.length; i++) {
+            Node current = oldNodes[i];
+            while (current != null) {
+                Node next = current.next;
+                int newIndex = indexFor(current.key);
+                current.next = nodes[newIndex];
+                nodes[newIndex] = current;
+                current = next;
+            }
+        }
+    }
+
     public void put(String key, String value) {
+        if (size > nodes.length * 0.75) {
+            resize();
+        }
         int index = indexFor(key);
         if (nodes[index] == null) {
             nodes[index] = new Node(key, value);
+            this.size++;
         } else {
             Node current = nodes[index];
             while (true) {
@@ -41,6 +61,7 @@ public class MyHashMap {
                 }
                 if (current.next == null) {
                     current.next = new Node(key, value);
+                    this.size++;
                     return;
                 }
                 current = current.next;
