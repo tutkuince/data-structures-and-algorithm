@@ -1,4 +1,4 @@
-package io.tince.interview_prep.hashmap;
+package io.tince.interview_prep.array;
 
 import java.util.Arrays;
 
