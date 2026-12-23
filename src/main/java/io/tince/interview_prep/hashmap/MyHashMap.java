@@ -4,8 +4,14 @@ package io.tince.interview_prep.hashmap;
 public class MyHashMap {
     static void main() {
         MyHashMap m = new MyHashMap();
-        for (int i = 0; i < 20; i++) m.put("k" + i, "v" + i);
-        for (int i = 0; i < 20; i++) System.out.println(m.get("k" + i));
+        m.put("Aa", "v1");
+        m.put("BB", "v2");
+        m.put("C#", "v3");
+        System.out.println(m.remove("BB"));
+        System.out.println(m.get("Aa"));
+        System.out.println(m.get("BB"));
+        System.out.println(m.get("C#"));
+        System.out.println(m.size);
     }
 
     private Node[] nodes;
@@ -42,6 +48,28 @@ public class MyHashMap {
                 current = next;
             }
         }
+    }
+
+    public String remove(String key) {
+        int index = indexFor(key);
+        Node previous = null;
+        Node current = nodes[index];
+        // Aa -> BB -> C#
+        while (current != null) {
+            if (current.key.equals(key)) {
+                String removedValue = current.value;
+                if (previous == null) {
+                    nodes[index] = current.next;
+                } else {
+                    previous.next = current.next;
+                }
+                size--;
+                return removedValue;
+            }
+            previous = current;
+            current = current.next;
+        }
+        return null;
     }
 
     public void put(String key, String value) {
