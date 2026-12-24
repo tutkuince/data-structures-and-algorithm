@@ -17,11 +17,18 @@ public class EmployeeDemo {
         List<String> rich = employees.stream().filter(employee -> employee.salary() > 5000).map(Employee::name).toList();
         List<String> sortedNames = employees.stream().map(Employee::name).sorted().toList();
         List<String> top3 = employees.stream().sorted(Comparator.comparingDouble(Employee::salary).reversed()).limit(3).map(Employee::name).toList();
-
+        long itEmployeeCount = employees.stream().filter(employee -> "IT".equals(employee.department())).count();
+        double totalSalary = employees.stream().mapToDouble(Employee::salary).sum();
+        String highestPaidEmployee = employees.stream().max(Comparator.comparingDouble(Employee::salary)).map(Employee::name).orElse("none");
+        boolean olderThanFortyFour = employees.stream().anyMatch(employee -> employee.age() > 44);
         System.out.println(names);
         System.out.println(rich);
         System.out.println(sortedNames);
         System.out.println(top3);
+        System.out.println(itEmployeeCount);
+        System.out.println(totalSalary);
+        System.out.println(highestPaidEmployee);
+        System.out.println(olderThanFortyFour);
 
     }
 }
