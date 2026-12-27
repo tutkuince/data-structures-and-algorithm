@@ -1,10 +1,8 @@
 package io.tince.mastering.java.steam;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class EmployeeDemo {
     static void main() {
@@ -64,5 +62,18 @@ public class EmployeeDemo {
                         Employee::department,
                         Collectors.maxBy(Comparator.comparingDouble(Employee::salary))));
         System.out.println(employeesByHigherIncome);
+
+        List<List<Integer>> nested = List.of(List.of(1, 2), List.of(3), List.of(4, 5));
+        List<Integer> list = nested.stream().flatMap(List::stream).toList();
+        System.out.println(list);
+
+        Stream.of("a", "b", "c")
+                .filter(x -> { System.out.println("filter " + x); return true; })
+                .map(x -> { System.out.println("map " + x); return x.toUpperCase(); })
+                .toList();
+
+        Stream.of("a", "b", "c")
+                .filter(x -> { System.out.println("filter " + x); return true; })
+                .findFirst();
     }
 }
