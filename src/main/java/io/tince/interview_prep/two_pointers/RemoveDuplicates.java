@@ -1,7 +1,6 @@
-package io.tince.interview_prep.array;
+package io.tince.interview_prep.two_pointers;
 
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
@@ -20,7 +19,7 @@ public class RemoveDuplicates {
     static void main() {
         int[] nums1 = new int[]{1, 1, 2};
         int[] nums2 = new int[]{0, 0, 1, 1, 1, 2, 2, 3, 3, 4};
-        System.out.println(removeDuplicates(nums1));
+        System.out.println(removeDuplicates2(nums1));
         System.out.println(removeDuplicates(nums2));
     }
 
@@ -33,5 +32,21 @@ public class RemoveDuplicates {
             }
         }
         return counter;
+    }
+
+    // [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+    // [1, 1, 2]
+    public static int removeDuplicates2(int[] nums) {
+        if (nums == null || nums.length == 0) return 0;
+        int slow = 0;
+        int fast = 1;
+        while (fast < nums.length) {
+            if (nums[slow] != nums[fast]) {
+                slow++;
+                nums[slow] = nums[fast];
+            }
+            fast++;
+        }
+        return slow + 1;
     }
 }
