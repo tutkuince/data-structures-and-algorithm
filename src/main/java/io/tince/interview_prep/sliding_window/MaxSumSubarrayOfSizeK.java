@@ -13,7 +13,7 @@ package io.tince.interview_prep.sliding_window;
  */
 public class MaxSumSubarrayOfSizeK {
     static void main() {
-        System.out.println(maxSumSubarray(new int[]{2, 1, 5, 1, 3, 2}, 3));
+        System.out.println(maxSumSubarrayWindow(new int[]{2, 1, 5, 1, 3, 2}, 3));
         System.out.println(maxSumSubarray(new int[]{2, 3, 4, 1, 5}, 2));
         System.out.println(maxSumSubarray(new int[]{-1, -2, -3, -4}, 2));
         System.out.println(maxSumSubarray(new int[]{5}, 1));
@@ -31,6 +31,25 @@ public class MaxSumSubarrayOfSizeK {
                 sum += nums[j];
             }
             result = Math.max(sum, result);
+        }
+        return result;
+    }
+
+    // 2, 1, 5, 1, 3, 2
+    public static int maxSumSubarrayWindow(int[] nums, int k) {
+        if (nums == null || k < 1 || k > nums.length) {
+            throw new IllegalArgumentException();
+        }
+
+        int windowSum = 0;
+        for (int i = 0; i < k; i++) {
+            windowSum += nums[i];
+        }
+        int result = windowSum;
+        for (int i = k; i < nums.length; i++) {
+            windowSum += nums[i];
+            windowSum -= nums[i - k];
+            result = Math.max(result, windowSum);
         }
         return result;
     }
